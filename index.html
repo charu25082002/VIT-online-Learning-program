@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITOL | Online MBA, MCA & MSc Data Science</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Announcements Banner -->
+    <div class="announcements">
+        <div class="container">
+            <p>Admissions Open Now for VITOL MBA/MSc Data Science/MCA Online Degree Programmes - <a href="#apply">Apply Now</a></p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMWEzNjVkIiBkPSJNNDU2IDhIMjU2QzExOSA4IDggMTE5IDggMjU2czExMSAyNDggMjQ4IDI0OGgyMDBjNDkuMSAwIDU2LTExLjkgNTYtNTZWNTZjMC0yNi41LTMwLjEtNDgtNTYtNDh6Ii8+PHBhdGggZmlsbD0iIzJiNmNiMCIgZD0iTTI1NiA0OGMtMTE1IDAtMjA4IDkzLTIwOCAyMDhzOTMgMjA4IDIwOCAyMDggMjA4LTkzIDIwOC0yMDhTMzcxIDQ4IDI1NiA0OHptMCAzNjJjLTg1IDAtMTU0LTY5LTE1NC0xNTRzNjktMTU0IDE1NC0xNTQgMTU0IDY5IDE1NCAxNTRzLTY5IDE1NC0xNTQgMTU0eiIvPjxwYXRoIGZpbGw9IiNlNTNlM2UiIGQ9Ik0zMzAgMjc0aC00OGMtNy43IDAtMTQgNi4zLTE0IDE0djY4YzAgNy43IDYuMyAxNCAxNCAxNGg0OGM3LjcgMCAxNC02LjMgMTQtMTR2LTY4YzAtNy43LTYuMy0xNC0xNC0xNHptLTk2IDBoLTQ4Yy03LjcgMC0xNCA2LjMtMTQgMTR2NjhjMCA3LjcgNi4zIDE0IDE0IDE0aDQ4YzcuNyAwIDE0LTYuMyAxNC0xNHYtNjhjMC03LjctNi4zLTE0LTE0LTE0eiIvPjwvc3ZnPg==" alt="VITOL Logo">
+                    <span>VITOL</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#apply" class="open-application-modal">Applications</a></li>
+                    <li><a href="#contact-form-section">Contact</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline">Login</a>
+                    <a href="#apply" class="btn btn-accent open-application-modal">Apply Now</a>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Application Form Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="form-title">Application Form</h2>
+            <div class="success-message" id="applicationSuccess">
+                Your application has been submitted successfully! We'll contact you soon.
+            </div>
+            <div class="error-message" id="applicationError">
+                There was an error submitting your application. Please try again.
+            </div>
+            <form id="applicationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="program">Program of Interest</label>
+                    <select id="program" class="form-control" required>
+                        <option value="">Select a program</option>
+                        <option value="MBA">MBA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="MSc Data Science">MSc Data Science</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qualification">Highest Qualification</label>
+                    <input type="text" id="qualification" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Work Experience (Years)</label>
+                    <input type="number" id="experience" class="form-control" min="0" max="50">
+                </div>
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" class="form-control"></textarea>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-accent">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Advance Your Career with VITOL Online Degrees</h1>
+                <p>Get industry-recognized MBA, MCA, and MSc Data Science degrees from the comfort of your home. Learn from expert faculty and join a global network of professionals.</p>
+                <div class="hero-btns">
+                    <a href="#courses" class="btn">Explore Courses</a>
+                    <a href="#apply" class="btn btn-outline open-application-modal">Apply Now</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Online Education">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About VITOL Online Education</h2>
+                    <p>VITOL is a premier institution dedicated to providing high-quality online education to students worldwide. With over a decade of experience in distance learning, we've helped thousands of professionals advance their careers through our flexible, accredited programs.</p>
+                    <p>Our faculty comprises industry experts and academic leaders who bring real-world experience into the virtual classroom. We're committed to making advanced education accessible to working professionals without compromising on quality or academic rigor.</p>
+                    <p>At VITOL, we believe that education should adapt to your life, not the other way around. That's why we've designed our programs with flexibility at their core, allowing you to balance your studies with work and personal commitments.</p>
+                    <a href="#contact-form-section" class="btn">Contact Us</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About VITOL">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="section programs" id="courses">
+        <div class="container">
+            <h2 class="section-title">Our Courses</h2>
+            <p class="section-subtitle">Choose from our industry-leading online degree programs</p>
+            <div class="programs-grid">
+                <div class="program-card" id="mba">
+                    <div class="program-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>MBA</h3>
+                    <p>Master of Business Administration with specializations in Finance, Marketing, and Operations.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 24-month program</li>
+                        <li><i class="fas fa-check"></i> Live interactive sessions</li>
+                        <li><i class="fas fa-check"></i> Industry projects</li>
+                    </ul>
+                    <a href="#apply" class="btn open-application-modal">Apply Now</a>
+                </div>
+                <div class="program-card" id="mca">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>MCA</h3>
+                    <p>Master of Computer Applications with focus on software development and emerging technologies.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 24-month program</li>
+                        <li><i class="fas fa-check"></i> Hands-on coding labs</li>
+                        <li><i class="fas fa-check"></i> Industry certifications</li>
+                    </ul>
+                    <a href="#apply" class="btn open-application-modal">Apply Now</a>
+                </div>
+                <div class="program-card" id="msc-data-science">
+                    <div class="program-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>MSc Data Science</h3>
+                    <p>Master of Science in Data Science with machine learning, AI, and big data analytics.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 24-month program</li>
+                        <li><i class="fas fa-check"></i> Real-world datasets</li>
+                        <li><i class="fas fa-check"></i> Capstone projects</li>
+                    </ul>
+                    <a href="#apply" class="btn open-application-modal">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose VITOL?</h2>
+            <p class="section-subtitle">Experience the future of online education with our innovative platform</p>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Expert Faculty</h3>
+                    <p>Learn from industry professionals and academic experts with years of experience.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-laptop-house"></i>
+                    <h3>Flexible Learning</h3>
+                    <p>Study at your own pace with 24/7 access to course materials and recorded lectures.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Career Support</h3>
+                    <p>Get career guidance, resume building, and interview preparation assistance.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Network</h3>
+                    <p>Connect with peers and professionals from around the world through our platform.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Recognized Degrees</h3>
+                    <p>Earn accredited degrees that are recognized by employers worldwide.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Get help whenever you need it with our dedicated student support team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Student Success Stories</h2>
+            <p class="section-subtitle">Hear from our graduates about their VITOL experience</p>
+            <div class="testimonials-container">
+                <div class="testimonial active">
+                    <div class="testimonial-content">
+                        <p>"The MBA program at VITOL transformed my career. The flexible schedule allowed me to balance work and studies, and the faculty provided invaluable industry insights."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <span>MBA Graduate, Product Manager</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"As an MCA student, I appreciated the hands-on projects and coding challenges. The curriculum was up-to-date with current technologies, which helped me land a job at a top tech company."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Raj Patel">
+                            <div>
+                                <h4>Raj Patel</h4>
+                                <span>MCA Graduate, Software Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The MSc Data Science program gave me the skills to transition into the data field. The capstone project with real business data was particularly valuable for my current role."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Maria Garcia">
+                            <div>
+                                <h4>Maria Garcia</h4>
+                                <span>MSc Data Science, Data Analyst</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="apply">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Career?</h2>
+                <p>Take the first step toward your future today. Apply now for our upcoming intake.</p>
+                <a href="#" class="btn btn-accent open-application-modal">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact-form-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <p>Fill out the form and our team will get back to you within 24 hours. Alternatively, you can reach us through the contact details below.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Our Location</h4>
+                                <p>123 Education Street, Learning City, LC 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone Number</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>info@vitol.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <div class="success-message" id="contactFormSuccess">
+                        Your message has been sent successfully! We'll get back to you soon.
+                    </div>
+                    <div class="error-message" id="contactFormError">
+                        There was an error sending your message. Please try again.
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-accent">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>VITOL</h3>
+                    <p>Providing quality online education for working professionals and career changers since 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="#mba">MBA</a></li>
+                        <li><a href="#mca">MCA</a></li>
+                        <li><a href="#msc-data-science">MSc Data Science</a></li>
+                        <li><a href="#certificates">Certificate Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Career Services</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@vitol.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 VITOL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
